@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>For Tanya 🌷</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(#fdeff2, #fff);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Georgia', serif;
+      overflow: hidden;
+    }
+
+    .petal {
+      position: fixed;
+      top: -10%;
+      font-size: 22px;
+      animation: fall linear infinite;
+      opacity: 0.8;
+      pointer-events: none;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(0) rotate(0deg); }
+      100% { transform: translateY(110vh) rotate(360deg); }
+    }
+
+    .card {
+      background: white;
+      padding: 40px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      max-width: 380px;
+      position: relative;
+      animation: fadeIn 1.2s ease;
+      z-index: 2;
+    }
+
+    h1 {
+      color: #e75480;
+      margin-bottom: 15px;
+    }
+
+    p {
+      color: #555;
+      font-size: 18px;
+    }
+
+    .signature {
+      margin-top: 20px;
+      font-size: 16px;
+      color: #888;
+      font-style: italic;
+    }
+
+    button {
+      margin: 12px;
+      padding: 10px 26px;
+      font-size: 16px;
+      border: none;
+      border-radius: 20px;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .yes {
+      background: #e75480;
+      color: white;
+    }
+
+    .no {
+      background: #ccc;
+      color: #333;
+      position: absolute;
+    }
+
+    .flowers {
+      font-size: 42px;
+      margin: 20px 0;
+      animation: bloom 2s infinite alternate;
+    }
+
+    .step {
+      font-size: 22px;
+      margin: 20px 0;
+      animation: fadeIn 1s ease;
+    }
+
+    @keyframes bloom {
+      from { transform: scale(1); }
+      to { transform: scale(1.2); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card" id="content">
+    <h1>Hi Tanya 🌸</h1>
+    <p>Do you want some flowers?</p>
+
+    <button class="yes" onclick="startSteps()">Yes 💐</button>
+    <button class="no" id="noBtn">No 🙈</button>
+  </div>
+
+  <script>
+    const petals = ["🌸", "🌷", "🌼"];
+    for (let i = 0; i < 25; i++) {
+      const petal = document.createElement("div");
+      petal.className = "petal";
+      petal.innerText = petals[Math.floor(Math.random() * petals.length)];
+      petal.style.left = Math.random() * 100 + "vw";
+      petal.style.animationDuration = 6 + Math.random() * 6 + "s";
+      petal.style.fontSize = 16 + Math.random() * 14 + "px";
+      document.body.appendChild(petal);
+    }
+
+    const noBtn = document.getElementById("noBtn");
+    noBtn.addEventListener("mouseover", () => {
+      const x = Math.random() * 240 - 120;
+      const y = Math.random() * 240 - 120;
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+    });
+
+    let step = 0;
+
+    function startSteps() {
+      step = 1;
+      showStep();
+    }
+
+    function showStep() {
+      const content = document.getElementById("content");
+
+      if (step === 1) {
+        content.innerHTML = `
+          <h1>Almost there 🌷</h1>
+          <div class="step">Step 1: Take a deep breath 😊</div>
+          <button class="yes" onclick="nextStep()">Next ➡️</button>
+        `;
+      } else if (step === 2) {
+        content.innerHTML = `
+          <h1>Just a moment 💕</h1>
+          <div class="step">Step 2: Smile a little 😄</div>
+          <button class="yes" onclick="nextStep()">Next ➡️</button>
+        `;
+      } else if (step === 3) {
+        content.innerHTML = `
+          <h1>Ready? 🌸</h1>
+          <div class="step">Step 3: Open your bouquet 💐</div>
+          <button class="yes" onclick="showFlowers()">Open 💖</button>
+        `;
+      }
+    }
+
+    function nextStep() {
+      step++;
+      showStep();
+    }
+
+    function showFlowers() {
+      document.getElementById("content").innerHTML = `
+        <h1>For You, Tanya 🌷</h1>
+        <div class="flowers">🌸 🌼 🌷 🌹 🌺</div>
+        <p>
+          These flowers are just for you 💕<br><br>
+          Hope they make your day a little brighter 😊
+        </p>
+        <div class="signature">— Tejas</div>
+      `;
+    }
+  </script>
+
+</body>
+</html>
